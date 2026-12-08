@@ -75,6 +75,25 @@ jobs:
           test -f public/index.html || { echo "public/index.html is missing"; exit 1; }
           echo "Pages found: $(find public -name '*.html' | wc -l)"
 
+      - name: Check expected pages exist
+        run: |
+          check() {
+            if [ -f "public/$1.html" ] || [ -f "public/$1/index.html" ]; then
+              echo "OK      $1"
+            else
+              echo "MISSING $1"
+            fi
+          }
+          check index
+          check tm-courses
+          check tm-incident-response-analyst
+          check map-of-content/courses
+          check map-of-content/incident-response-analyst
+          echo "--- level pages in public/:"
+          ls public | grep '^tm-' || echo "none"
+          echo "--- map-of-content in public/:"
+          ls public/map-of-content 2>/dev/null | head -40 || echo "folder missing"
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
