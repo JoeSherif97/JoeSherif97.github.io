@@ -24,7 +24,7 @@ const folderHref = (p) => (p ? "/" + p.split("/").map(slugSegment).join("/") + "
 
 // Explore pages are flat (one URL segment), so no fake folder appears in the breadcrumb.
 const idOf = (p) => "tm-" + p.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-const viewHref = (node) => `/${idOf(node.path)}/`;
+const viewHref = (node) => `/${idOf(node.path)}`;
 
 const isGenerated = (file) => readFileSync(file, "utf8").slice(0, 600).includes(MARK);
 
@@ -83,7 +83,7 @@ const tracks = [
     match: (f) => f.startsWith("Courses/") && !f.startsWith("Courses/Digital Forensics Professional Track/") },
 ];
 const cards = tracks.map((t) =>
-  `<a class="track" href="${folderHref("Map Of Content/" + t.moc)}"><h3>${esc(t.title)}</h3>` +
+  `<a class="track" href="${folderHref("Map Of Content/" + t.moc).replace(/\/$/, "")}">` +
   `<p>${esc(t.desc)}</p><div class="count">${files.filter(t.match).length} notes</div></a>`
 ).join("");
 
