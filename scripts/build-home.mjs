@@ -19,7 +19,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
 
 // Same URLs Quartz produces: lowercase, spaces become hyphens, everything else kept as written.
 // Only characters that would break a URL are escaped.
-const slugSegment = (s) => s.toLowerCase().replace(/ /g, "-").replace(/[#?%]/g, (c) => encodeURIComponent(c));
+const slugSegment = (s) => s.replace(/ /g, "-").replace(/[#?%]/g, (c) => encodeURIComponent(c));
 const folderHref = (p) => (p ? "/" + p.split("/").map(slugSegment).join("/") + "/" : "/");
 
 // Explore pages are flat (one URL segment), so no fake folder appears in the breadcrumb.

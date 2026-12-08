@@ -14,3 +14,6 @@ quartz/cli/tui/dist/
 .turbo/
 
 # Notes are copied in at build time from the private vault repo; never commit them here
+
+# local build logs
+*.log
