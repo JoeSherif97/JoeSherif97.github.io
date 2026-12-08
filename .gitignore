@@ -12,3 +12,6 @@ replit.nix
 .quartz/
 quartz/cli/tui/dist/
 .turbo/
+
+# Notes are copied in at build time from the private vault repo; never commit them here
+content/
