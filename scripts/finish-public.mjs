@@ -1,9 +1,9 @@
 // scripts/finish-public.mjs
 // Runs after the Quartz build, on the public/ output only.
 // 1. Adds noindex to every page, removes feeds and the sitemap.
-// 2. Checks every card and treemap tile on the generated pages.
-//    Fails if a link is dead, and fails if it finds no links at all.
-import { readdirSync, readFileSync, writeFileSync, unlinkSync, existsSync } from "node:fs";
+// 2. Checks every card and treemap tile. Matching is case-sensitive on every OS,
+//    so a link that works on Windows but not on Linux fails here.
+import { readdirSync, readFileSync, writeFileSync, unlinkSync, existsSync, statSync } from "node:fs";
 import { join, resolve, basename } from "node:path";
 
 const PUBLIC = resolve("public");
@@ -35,11 +35,22 @@ for (const f of ["sitemap.xml", "index.xml"]) {
 writeFileSync(join(PUBLIC, ".nojekyll"), "");
 console.log(`noindex added to ${count} pages`);
 
-// Link check: every anchor on the generated pages that has a track or tile class
+// Exact, case-sensitive lookup: every segment must match a real name in its folder
+function exactExists(rel) {
+  let cur = PUBLIC;
+  for (const seg of rel.split("/").filter(Boolean)) {
+    if (!statSync(cur).isDirectory()) return false;
+    if (!readdirSync(cur).includes(seg)) return false;
+    cur = join(cur, seg);
+  }
+  return true;
+}
+
 const generated = ["index.html", ...readdirSync(PUBLIC).filter((f) => /^tm-.*\.html$/.test(f))];
 const ANCHOR = /<a\b([^>]*)>/g;
 const BASE = "https://site.test/";
 const broken = [];
+const seen = [];
 let checked = 0;
 
 for (const page of generated) {
@@ -55,13 +66,14 @@ for (const page of generated) {
     checked++;
     if (target === "") continue;
 
-    const exists = existsSync(join(PUBLIC, target, "index.html")) ||
-                   existsSync(join(PUBLIC, target + ".html"));
-    if (!exists) broken.push(`${page} -> /${target}/`);
+    const ok = exactExists(target + "/index.html") || exactExists(target + ".html") || exactExists(target);
+    seen.push(`${ok ? "OK     " : "MISSING"} /${target}/`);
+    if (!ok) broken.push(`${page} -> /${target}/`);
   }
 }
 
 console.log(`Checked ${checked} links on ${generated.length} generated pages`);
+seen.slice(0, 12).forEach((s) => console.log("  " + s));
 if (checked === 0) {
   console.error("No card or tile links were found in the output. Refusing to pass an empty check.");
   process.exit(1);
