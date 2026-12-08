@@ -1,0 +1,78 @@
+name: Publish notes
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # daily at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout site code
+        uses: actions/checkout@v4
+
+      - name: Checkout vault (read-only token)
+        uses: actions/checkout@v4
+        with:
+          repository: JoeSherif97/vault
+          token: ${{ secrets.VAULT_TOKEN }}
+          path: vault
+
+      - name: Build content from the committed Forensic folder
+        run: |
+          rm -rf content
+          mkdir content
+          cp -r vault/Forensic/. content/
+
+      - name: Refuse to publish excluded content
+        run: |
+          for p in content/.Ignored content/Others content/.obsidian; do
+            if [ -e "$p" ]; then echo "Excluded folder found: $p"; exit 1; fi
+          done
+          if find content \( -name '*.docx' -o -name 'workspace*.json' \) -print -quit | grep -q .; then
+            echo "Excluded file type found in content"; exit 1
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Convert Obsidian-only syntax
+        run: node scripts/prepare-site.mjs
+
+      - name: Generate home and level pages
+        run: node scripts/build-home.mjs
+
+      - name: Build Quartz
+        run: npx quartz build
+
+      - name: Add noindex and clean feeds
+        run: node scripts/finish-public.mjs
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
