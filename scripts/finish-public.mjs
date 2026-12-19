@@ -1,8 +1,11 @@
 // scripts/finish-public.mjs
 // Runs after the Quartz build, on the public/ output only.
 // 1. Adds noindex to every page, removes feeds and the sitemap.
-// 2. Checks every card and treemap tile. Matching is case-sensitive on every OS,
-//    so a link that works on Windows but not on Linux fails here.
+// 2. Resolves every card and tile link the way a browser does, then rewrites it to an
+//    absolute path that matches a file GitHub Pages will serve:
+//      /name/  -> name/index.html   (folder page)
+//      /name   -> name.html         (file page)
+//    Any link that matches neither fails the build.
 import { readdirSync, readFileSync, writeFileSync, unlinkSync, existsSync, statSync } from "node:fs";
 import { join, resolve, basename } from "node:path";
 
@@ -35,7 +38,7 @@ for (const f of ["sitemap.xml", "index.xml"]) {
 writeFileSync(join(PUBLIC, ".nojekyll"), "");
 console.log(`noindex added to ${count} pages`);
 
-// Exact, case-sensitive lookup: every segment must match a real name in its folder
+// Case-sensitive, exact lookup of a decoded path inside public/
 function exactExists(rel) {
   let cur = PUBLIC;
   for (const seg of rel.split("/").filter(Boolean)) {
@@ -46,40 +49,63 @@ function exactExists(rel) {
   return true;
 }
 
+const SITE = "https://site.test";
 const generated = ["index.html", ...readdirSync(PUBLIC).filter((f) => /^tm-.*\.html$/.test(f))];
 const ANCHOR = /<a\b([^>]*)>/g;
-const BASE = "https://site.test/";
 const broken = [];
-const seen = [];
+const rewrites = [];
 let checked = 0;
 
 for (const page of generated) {
-  const html = readFileSync(join(PUBLIC, page), "utf8");
+  const file = join(PUBLIC, page);
+  let html = readFileSync(file, "utf8");
+  const edits = new Map();
+
   for (const m of html.matchAll(ANCHOR)) {
     const attrs = m[1];
     if (!/\bclass="[^"]*\b(track|tile)\b/.test(attrs)) continue;
     const h = /\bhref="([^"]*)"/.exec(attrs);
     if (!h) continue;
 
-    const url = new URL(h[1].replace(/&amp;/g, "&"), BASE);
-    const target = decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, "");
+    const raw = h[1].replace(/&amp;/g, "&");
+    // Resolve against the page's own location, as a browser does
+    const url = new URL(raw, `${SITE}/${page}`);
+    const encodedPath = url.pathname.replace(/\/+$/, ""); // absolute, still encoded
+    const target = decodeURIComponent(encodedPath).replace(/^\/+/, "");
     checked++;
     if (target === "") continue;
 
-    const ok = exactExists(target + "/index.html") || exactExists(target + ".html") || exactExists(target);
-    seen.push(`${ok ? "OK     " : "MISSING"} /${target}/`);
-    if (!ok) broken.push(`${page} -> /${target}/`);
+    let canonical = null;
+    if (exactExists(target + "/index.html")) canonical = encodedPath + "/";
+    else if (exactExists(target + ".html")) canonical = encodedPath;
+
+    if (canonical === null) {
+      broken.push(`${page} -> ${raw}`);
+      continue;
+    }
+    if (canonical !== raw) {
+      const newTag = m[0].replace(h[0], `href="${canonical.replace(/&/g, "&amp;")}"`);
+      edits.set(m[0], newTag);
+      rewrites.push(`${raw}  ->  ${canonical}`);
+    }
+  }
+
+  if (edits.size) {
+    for (const [from, to] of edits) html = html.split(from).join(to);
+    writeFileSync(file, html, "utf8");
   }
 }
 
 console.log(`Checked ${checked} links on ${generated.length} generated pages`);
-seen.slice(0, 12).forEach((s) => console.log("  " + s));
+console.log(`Rewrote ${rewrites.length} links to absolute paths`);
+rewrites.slice(0, 8).forEach((r) => console.log("  " + r));
+
 if (checked === 0) {
   console.error("No card or tile links were found in the output. Refusing to pass an empty check.");
   process.exit(1);
 }
 if (broken.length) {
-  console.error(`Dead links found (${broken.length}):`);
+  console.error(`Links with no matching page (${broken.length}):`);
   broken.forEach((b) => console.error("  " + b));
   process.exit(1);
 }
