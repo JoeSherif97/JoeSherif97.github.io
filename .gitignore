@@ -12,7 +12,7 @@ replit.nix
 .quartz/
 quartz/cli/tui/dist/
 .turbo/
-
+scripts/moc-map.draft.json
 # Notes are copied in at build time from the private vault repo; never commit them here
 
 # local build logs
