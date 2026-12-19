@@ -11,7 +11,7 @@ const VAULT_REPO = process.env.VAULT_REPO;
 if (!VAULT_REPO) throw new Error("VAULT_REPO is not set. Point it at the vault's git folder.");
 
 const MARK = "generated-by: build-home";
-const MAX_DEPTH = 4;
+const MAX_DEPTH = 5;
 const MIN_COUNT = 1;
 const TI = "Threat Intelligence 2 DFIR";
 const SKIP = new Set(["Map Of Content", ".obsidian", "Others", "Templates", "private", "explore"]);
@@ -33,7 +33,15 @@ const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255
 const hex = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 function tint(color, depth) {
   const pct = Math.max(0.5, 1 - (depth - 1) * 0.18);
-  return hex(rgb(color).map((v) => v * pct + 255 * (1 - pct)));
+  let c = rgb(color).map((v) => v * pct + 255 * (1 - pct));
+  // Keep white label text readable: darken until white on this color reaches 4.5:1
+  for (let i = 0; i < 60 && contrastWithWhite(c) < 4.5; i++) c = c.map((v) => v * 0.97);
+  return hex(c);
+}
+function contrastWithWhite(c) {
+  const lin = c.map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+  const L = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  return 1.05 / (L + 0.05);
 }
 function textOn(bg) {
   const lin = rgb(bg).map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
@@ -253,7 +261,6 @@ const CSS = `
 .home a.tile:hover{flex-grow:var(--expand,1);filter:brightness(1.06)}
 .home a.tile strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem;line-height:1.2;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
 .home a.tile span{font-size:.75rem;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.home a.tile.d1 strong{font-size:1rem}
 .home .caption{color:var(--gray);font-size:.85rem;margin-top:8px}
 @media (max-width:560px){.home .box{height:auto;min-height:560px;flex-direction:column}}
 `;
