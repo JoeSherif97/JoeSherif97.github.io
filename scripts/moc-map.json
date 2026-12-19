@@ -1,0 +1,510 @@
+{
+  "Acquisition & Preservation": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/The Essentials of Digital Forensics From Basic to Pratice/Acquisition & Preservation",
+      "candidates": []
+    }
+  ],
+  "Active Directory & Web attack": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Security Engineering/Active Directory & Web attack",
+      "candidates": []
+    }
+  ],
+  "Advanced Digital Forensics- File Systems, Mobile Devices, OSINT": [
+    {
+      "line": 12,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/Advanced Digital Forensics- File Systems, Mobile Devices, OSINT",
+      "candidates": []
+    }
+  ],
+  "Android": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/Advanced Digital Forensics- File Systems, Mobile Devices, OSINT/Memory Analysis/Android",
+      "candidates": []
+    }
+  ],
+  "Bandit": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/OverTheWire/Bandit",
+      "candidates": []
+    }
+  ],
+  "CVE Investigation Report": [
+    {
+      "line": 8,
+      "heading": "All Notes in Threat Intelligence Research (recursive)",
+      "folder": "Threat Intelligence 2 DFIR/CVE Investigation Report",
+      "candidates": []
+    },
+    {
+      "line": 16,
+      "heading": "Recently Modified",
+      "folder": "Threat Intelligence 2 DFIR/CVE Investigation Report",
+      "candidates": []
+    }
+  ],
+  "Core SOC Solutions": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path/Core SOC Solutions",
+      "candidates": []
+    }
+  ],
+  "Courses": [
+    {
+      "line": 15,
+      "heading": "All Notes in Courses (recursive)",
+      "folder": "Courses",
+      "candidates": []
+    },
+    {
+      "line": 23,
+      "heading": "Recently Modified",
+      "folder": "Courses",
+      "candidates": []
+    }
+  ],
+  "Cryptography": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Security Engineering/Cryptography",
+      "candidates": []
+    }
+  ],
+  "Cyber Defense Frameworks": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path/Cyber Defense Frameworks",
+      "candidates": []
+    }
+  ],
+  "CyberDefenders": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/CyberDefenders",
+      "candidates": []
+    }
+  ],
+  "Digital Forensics Introduction & Background": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/The Essentials of Digital Forensics From Basic to Pratice/Digital Forensics Introduction & Background",
+      "candidates": []
+    }
+  ],
+  "Digital Forensics Methodology & Fundamentals": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/The Essentials of Digital Forensics From Basic to Pratice/Digital Forensics Methodology & Fundamentals",
+      "candidates": []
+    }
+  ],
+  "Digital Forensics Professional Track": [
+    {
+      "line": 13,
+      "heading": "All Notes in this Track (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track",
+      "candidates": []
+    },
+    {
+      "line": 21,
+      "heading": "Progress Overview",
+      "folder": "Courses/Digital Forensics Professional Track",
+      "candidates": []
+    }
+  ],
+  "Digital Forensics, Analyzing Memory and Network Traffic": [
+    {
+      "line": 12,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/Digital Forensics, Analyzing Memory and Network Traffic",
+      "candidates": []
+    }
+  ],
+  "Incident Response Analyst": [
+    {
+      "line": 16,
+      "heading": "All Notes in Incident Response Analyst (recursive)",
+      "folder": "Incident Response Analyst",
+      "candidates": []
+    },
+    {
+      "line": 24,
+      "heading": "Recently Modified",
+      "folder": "Incident Response Analyst",
+      "candidates": []
+    }
+  ],
+  "Introduction": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Introduction",
+      "candidates": []
+    }
+  ],
+  "LetsDefend": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/LetsDefend",
+      "candidates": []
+    }
+  ],
+  "Linux (Incident Response Analyst)": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Linux",
+      "candidates": []
+    }
+  ],
+  "Linux (TryHackMe)": [
+    {
+      "line": 11,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/Linux",
+      "candidates": []
+    }
+  ],
+  "Linux Fundamentals": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/Linux/Linux Fundamentals",
+      "candidates": []
+    }
+  ],
+  "Linux Security Monitoring": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path/Linux Security Monitoring",
+      "candidates": []
+    }
+  ],
+  "Linux": [
+    {
+      "line": 13,
+      "heading": "All Notes in SOC LABS (recursive)",
+      "folders": [
+        "Courses/TryHackMe/Linux",
+        "Incident Response Analyst/Linux"
+      ]
+    }
+  ],
+  "Malware": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Security Engineering/Malware",
+      "candidates": []
+    }
+  ],
+  "Memory Analysis": [
+    {
+      "line": 12,
+      "heading": "All Notes in Category (recursive)",
+      "folders": [
+        "Courses/Digital Forensics Professional Track/Advanced Digital Forensics- File Systems, Mobile Devices, OSINT/Memory Analysis",
+        "Courses/Digital Forensics Professional Track/Digital Forensics, Analyzing Memory and Network Traffic/Memory Analysis"
+      ]
+    }
+  ],
+  "Memory Forensics": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folders": [
+        "Courses/Digital Forensics Professional Track/Advanced Digital Forensics- File Systems, Mobile Devices, OSINT/Memory Forensics",
+        "Courses/Digital Forensics Professional Track/Digital Forensics, Analyzing Memory and Network Traffic/Memory Forensics"
+      ]
+    }
+  ],
+  "Network Forensics": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folders": [
+        "Courses/Digital Forensics Professional Track/Advanced Digital Forensics- File Systems, Mobile Devices, OSINT/Network Forensics",
+        "Courses/Digital Forensics Professional Track/Digital Forensics, Analyzing Memory and Network Traffic/Network Forensics"
+      ]
+    }
+  ],
+  "Network Security Monitoring": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path/Network Security Monitoring",
+      "candidates": []
+    }
+  ],
+  "Networking": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Networking",
+      "candidates": []
+    }
+  ],
+  "OSINT": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/Advanced Digital Forensics- File Systems, Mobile Devices, OSINT/Memory Analysis/OSINT",
+      "candidates": []
+    }
+  ],
+  "OWASP Top 10 (2025)": [
+    {
+      "line": 9,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/OWASP Top 10 (2025)",
+      "candidates": []
+    }
+  ],
+  "OverTheWire": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/OverTheWire",
+      "candidates": []
+    }
+  ],
+  "Recent Threats": [
+    {
+      "line": 9,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/Recent Threats",
+      "candidates": []
+    }
+  ],
+  "Regulations & Frameworks": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Security Engineering/Regulations & Frameworks",
+      "candidates": []
+    }
+  ],
+  "SIEM Solution": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Security Engineering/SIEM Solution",
+      "candidates": []
+    }
+  ],
+  "SIEM Triage for SOC": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path/SIEM Triage for SOC",
+      "candidates": []
+    }
+  ],
+  "SOC L1 Path": [
+    {
+      "line": 18,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path",
+      "candidates": []
+    }
+  ],
+  "SOC LAB 1": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/SOC LABS/SOC LAB 1",
+      "candidates": []
+    }
+  ],
+  "SOC LAB 2": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/SOC LABS/SOC LAB 2",
+      "candidates": []
+    }
+  ],
+  "SOC LAB 3": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/SOC LABS/SOC LAB 3",
+      "candidates": []
+    }
+  ],
+  "SOC LAB 4": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/SOC LABS/SOC LAB 4",
+      "candidates": []
+    }
+  ],
+  "SOC LAB 5": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/SOC LABS/SOC LAB 5",
+      "candidates": []
+    }
+  ],
+  "SOC LAB 6": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/SOC LABS/SOC LAB 6",
+      "candidates": []
+    }
+  ],
+  "SOC LAB 7": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/SOC LABS/SOC LAB 7",
+      "candidates": []
+    }
+  ],
+  "SOC LABS": [
+    {
+      "line": 17,
+      "heading": "All Notes in SOC LABS (recursive)",
+      "folder": "Incident Response Analyst/SOC LABS",
+      "candidates": []
+    }
+  ],
+  "SOC Team Internals": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path/SOC Team Internals",
+      "candidates": []
+    }
+  ],
+  "Security Engineering": [
+    {
+      "line": 18,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Security Engineering",
+      "candidates": []
+    }
+  ],
+  "Social Engineering": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Security Engineering/Social Engineering",
+      "candidates": []
+    }
+  ],
+  "Steganography": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/Advanced Digital Forensics- File Systems, Mobile Devices, OSINT/Memory Analysis/Steganography",
+      "candidates": []
+    }
+  ],
+  "The Essentials of Digital Forensics From Basic to Practice": [
+    {
+      "line": 13,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/The Essentials of Digital Forensics From Basic to Pratice",
+      "candidates": []
+    }
+  ],
+  "Threat Intelligence 2 DFIR": [
+    {
+      "line": 12,
+      "heading": "All Notes in Threat Intelligence Research (recursive)",
+      "folder": "Threat Intelligence 2 DFIR",
+      "candidates": []
+    },
+    {
+      "line": 20,
+      "heading": "Recently Modified",
+      "folder": "Threat Intelligence 2 DFIR",
+      "candidates": []
+    }
+  ],
+  "Threat Intelligence Research": [
+    {
+      "line": 8,
+      "heading": "All Notes in Threat Intelligence Research (recursive)",
+      "folder": "Threat Intelligence 2 DFIR/Threat Intelligence Research",
+      "candidates": []
+    },
+    {
+      "line": 16,
+      "heading": "Recently Modified",
+      "folder": "Threat Intelligence 2 DFIR/Threat Intelligence Research",
+      "candidates": []
+    }
+  ],
+  "TryHackMe": [
+    {
+      "line": 14,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe",
+      "candidates": []
+    }
+  ],
+  "Validation & Analysis": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/Digital Forensics Professional Track/The Essentials of Digital Forensics From Basic to Pratice/Validation & Analysis",
+      "candidates": []
+    }
+  ],
+  "Web Security Monitoring": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path/Web Security Monitoring",
+      "candidates": []
+    }
+  ],
+  "Windows (Incident Response Analyst)": [
+    {
+      "line": 8,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Windows",
+      "candidates": []
+    }
+  ],
+  "Windows Security Monitoring": [
+    {
+      "line": 10,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Courses/TryHackMe/SOC L1 Path/Windows Security Monitoring",
+      "candidates": []
+    }
+  ],
+  "Windows": [
+    {
+      "line": 11,
+      "heading": "All Notes in Category (recursive)",
+      "folder": "Incident Response Analyst/Windows",
+      "candidates": []
+    }
+  ]
+}
