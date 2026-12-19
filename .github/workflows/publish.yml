@@ -31,6 +31,12 @@ jobs:
           repository: JoeSherif97/vault
           token: ${{ secrets.VAULT_TOKEN }}
           path: vault
+          fetch-depth: 0
+
+      - name: Generate home and level pages
+        env:
+          VAULT_REPO: ${{ github.workspace }}/vault
+        run: node scripts/build-home.mjs
 
       - name: Build content from the committed Forensic folder
         run: |
